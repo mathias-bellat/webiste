@@ -132,3 +132,42 @@
         height: 16px;
     }
 }
+
+/* ===================== REPOSITORIES ===================== */
+
+.repo-list {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.repo {
+    padding: 1rem 1.25rem;
+    border: 1px solid #dcd7cc;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.repo a.repo-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.repo a.repo-name:hover {
+    text-decoration: underline;
+}
+
+.repo p {
+    margin: .4rem 0 .6rem;
+    color: #555;
+    font-style: italic;
+}
+
+.repo-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    font-size: .85rem;
+    color: #85817a;
+}

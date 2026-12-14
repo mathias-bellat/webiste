@@ -456,6 +456,61 @@ let filteredPublications = [];
 
 const publications = [
 
+    {
+        title: "New insights from geosciences methodological approaches in archaeology: Machine learning and digital soil mapping contributions to the understanding of archaeological settlement patterns from the Bronze to Iron Age in the Iraqi Kurdistan region",
+        authors: "Bellat, M.",
+        type: "Thesis",
+        year: 2027,
+        journal: "University of Tübingen",
+        logo: "./assets/logo/Uni_Logo.png",
+        url: "http://dx.doi.org/10.15496/publikation-125916",
+        keywords: ["landscape archaeology", "Mesopotamia", "multimethod", "geoscience", "machine learning", "geoarchaeology" ]
+    },
+
+    {
+        title: "Material for: 'Do you like soil? Effects of soil attractiveness on settlement patterns from the Bronze Age to the Iron Age in northern Mesopotamia'",
+        authors: "Bellat, M., Sconzo, P., Tychon, O., Leland, E., Glissmann, B., Taghizadeh-Mehrjardi, R., Brifkany, B., Nabiollah, K., Pfälzner, P., Scholten, T.",
+        type: "Data",
+        year: 2026,
+        journal: "FDAT University Tübingen",
+        logo: "./assets/logo/Uni_Logo.png",
+        url: " https://doi.org/10.57754/FDAT.1sjzf-yvj16",
+        keywords: ["soil science", "archaeological predictive model", "Iraq", "geographical information systems" ]
+    },
+
+    {
+        title: "Comparative review of recent developments in archaeological predictive models and automatic structure detection",
+        authors: "Bellat, M., Hatton, A., Orellana Figueroa, J.D.",
+        type: "Article",
+        year: 2026,
+        journal: "Internet Archaeology",
+        logo: "./assets/logo/internet_archaeology_logo.png",
+        url: "https://doi.org/10.11141/ia.71.17",
+        keywords: ["machine learning", "site detection", "review", "archaeological theory", "archaeological modelling" ]
+    },
+
+    {
+        title: "Mission Préhistorique au Kurdistan irakien - MPKI : rapport d'activité 2026",
+        authors: "Bonilauri, S., Bellat, M., Berillon, G., Beuzen-Waller, T., Karim, R.,Mesfin, I.",
+        type: "Report",
+        year: 2026,
+        journal: "Rapport MEAE",
+        logo: "./assets/logo/MAE.jpg",
+        keywords: ["Kurdistan", "Paleolithic", "cave", "survey"]
+    },
+
+    {
+        title: "Mission Boyuk Kesik en Azerbaïdjan: Rapport de la troisième année de la quadriennale 2024-2027",
+        authors: "Baudouin, E., Decaix, A., Bellat, M., Legrand, A., Astruc, L., Palumbi, G., Mouralis, D., Gratuze, B., Huseynov, M., Jaliov, B., Chapkanski, S., and Digard, N.",
+        type: "Report",
+        year: 2026,
+        journal: "Rapport MEAE",
+        logo: "./assets/logo/MAE.jpg",
+        url: "https://hal.science/hal-05894061v1",
+        keywords: ["Azerbaidjan", "Neolithic", "site", "micromorphology"]
+    },
+
+
    {
         title: "Testing the water: Importance of surface water resources for settlement installation in various climatic contexts using a machine learning approach",
         authors: "Bellat, M., Soriano-Elias, B.",
@@ -546,6 +601,16 @@ const publications = [
     },
 
     {
+        title: "Mission Boyuk Kesik en Azerbaïdjan: Rapport de la deuxième année de la quadriennale 2024-2027",
+        authors: "Baudouin, E., Decaix, A., Astruc., L., Bellat, M.",
+        type: "Report",
+        year: 2025,
+        journal: "Rapport MEAE",
+        logo: "./assets/logo/MAE.jpg",
+        keywords: ["Azerbaidjan", "Neolithic", "site", "micromorphology"]
+    },
+
+    {
         title: "Machine learning applications in archaeological practices: A review",
         authors: "Bellat, M., Orellana Figueroa, J.D., Reeves, J.S., Taghizadeh-Mehrjardi, R., Tennie, C., Scholten, T.",
         type: "Pre-print",
@@ -605,7 +670,7 @@ const publications = [
     {
         title: "La celle de Poigny-la-Forêt (78) : Quelles traces des grandmontains ?",
         authors: "Bellat, M., Courné, E., Devred, R.",
-        type: "NPR",
+        type: "Proceedings",
         year: 2024,
         journal: "Histoire Médiévale et Archéologie",
         logo: "./assets/logo/cahmer_logo.png",
@@ -666,6 +731,16 @@ const publications = [
         logo: "./assets/logo/HAL.png",
         url: "https://hal.science/hal-03547769",
         keywords: ["grandmontains", "Yvelines", "manoir seigneurial", "édifice religieux", "chapelle", "période moderne", "moyen age", "archéologie"]
+    },
+
+    {
+        title: "Mission « Boyuk Kesik » Azerbaïdjan 2021",
+        authors: "Palumbi, G., Jaliov, B., Huseynov, M., Poulmarc’h, M., Bellat, M., Brunacci, E., Ricci, A., and Rageot, M",
+        type: "Report",
+        year: 2021,
+        journal: "Rapport MEAE",
+        logo: "./assets/logo/MAE.jpg",
+        keywords: ["Azerbaidjan", "Neolithic", "site", "micromorphology"]
     },
 
         {
@@ -832,3 +907,96 @@ function toggle(box) {
   box.classList.toggle('open', !isOpen);
   dropdown.style.maxHeight = isOpen ? '0' : dropdown.scrollHeight + 'px';
 }
+
+
+/* ===================== REPOSITORIES ===================== */
+
+(function () {
+    const GITHUB_USER = "mathias-bellat";   // ← à remplacer
+    const PER_PAGE = 3;                 // nombre de dépôts affichés à la fois
+
+    let allRepos = [];
+    let page = 0;
+
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function filtered() {
+        const q    = $("repoSearch").value.trim().toLowerCase();
+        const sort = $("repoSort").value;
+
+        const list = allRepos.filter(r =>
+            !q || r.name.toLowerCase().includes(q) ||
+                  (r.description || "").toLowerCase().includes(q)
+        );
+
+        return list.sort((a, b) =>
+            sort === "stars" ? b.stargazers_count - a.stargazers_count :
+            sort === "name"  ? a.name.localeCompare(b.name) :
+                               new Date(b.pushed_at) - new Date(a.pushed_at));
+    }
+
+    function render() {
+        const list  = filtered();
+        const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+        page = Math.min(page, pages - 1);
+
+        const shown = list.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE);
+
+        $("repoCount").textContent =
+            `${list.length} repositor${list.length === 1 ? "y" : "ies"}`;
+
+        $("repoList").innerHTML = shown.length ? shown.map(r => `
+            <div class="repo">
+                <a class="repo-name" href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(r.name)}</a>
+                ${r.description ? `<p>${esc(r.description)}</p>` : ""}
+                <div class="repo-meta">
+                    ${r.language ? `<span>${esc(r.language)}</span>` : ""}
+                    <span>★ ${r.stargazers_count}</span>
+                    <span>Updated ${new Date(r.pushed_at).toLocaleDateString("en-GB",
+                        { day: "numeric", month: "short", year: "numeric" })}</span>
+                </div>
+                <a class="repo-link" href="${esc(r.html_url)}" target="_blank" rel="noopener">View repository →</a>
+            </div>`).join("") : "<p>No repository matches your search.</p>";
+
+        $("repoPrev").disabled = page === 0;
+        $("repoNext").disabled = page >= pages - 1;
+        $("repoPageInfo").textContent = `${page + 1} / ${pages}`;
+        $("repoPager").style.display = list.length > PER_PAGE ? "" : "none";
+    }
+
+    window.resetRepoFilters = function () {
+        $("repoSearch").value = "";
+        $("repoSort").value = "updated";
+        page = 0;
+        render();
+    };
+
+    function init() {
+        $("repoProfileLink").href = `https://github.com/${GITHUB_USER}?tab=repositories`;
+
+        ["repoSearch", "repoSort"].forEach(id =>
+            $(id).addEventListener("input", () => { page = 0; render(); }));
+
+        $("repoPrev").addEventListener("click", () => { page--; render(); });
+        $("repoNext").addEventListener("click", () => { page++; render(); });
+
+        fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100`)
+            .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(repos => {
+                allRepos = repos.filter(r => !r.fork && !r.archived);
+                render();
+            })
+            .catch(() => {
+                $("repoList").textContent = "Unable to load repositories at the moment.";
+                $("repoPager").style.display = "none";
+            });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+    } else {
+        init();
+    }
+})();

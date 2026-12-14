@@ -1688,3 +1688,104 @@ input:focus, select:focus {
     font-weight: 500;
     padding: 0 10px;
 }
+
+/* ===================== REPOSITORIES ===================== */
+
+.repo-list {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.repo {
+    padding: 1rem 1.25rem;
+    border: 1px solid #dcd7cc;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.repo a.repo-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.repo a.repo-name:hover {
+    text-decoration: underline;
+}
+
+.repo p {
+    margin: .4rem 0 .6rem;
+    color: #555;
+    font-style: italic;
+}
+
+.repo-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    font-size: .85rem;
+    color: #85817a;
+}
+
+/* Link to each repository */
+.repo-link {
+    display: inline-block;
+    margin-top: .75rem;
+    padding: .35rem .9rem;
+    border: 1px solid #dcd7cc;
+    border-radius: 4px;
+    font-size: .85rem;
+    text-decoration: none;
+    transition: background .2s ease;
+}
+
+.repo-link:hover {
+    background: #f3f1ea;
+}
+
+/* Arrows */
+.repo-pager {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+    font-size: .9rem;
+    color: #85817a;
+}
+
+.repo-arrow {
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 1px solid #dcd7cc;
+    border-radius: 50%;
+    background: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.repo-arrow:hover:not(:disabled) {
+    background: #f3f1ea;
+}
+
+.repo-arrow:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+/* Link to the GitHub profile */
+.repo-profile {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.repo-profile a {
+    font-style: italic;
+    text-decoration: none;
+}
+
+.repo-profile a:hover {
+    text-decoration: underline;
+}
